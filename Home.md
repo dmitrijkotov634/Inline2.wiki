@@ -297,3 +297,92 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 Унаследован от [View](https://developer.android.com/reference/android/view/View)
 
 * ```builder.spacer(padding)``` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
+
+## Встроенные библиотеки
+
+Импорт происходит с помощью функции `require`.
+
+### colorama
+Инструмент для форматирования текста с использованием HTML-подобных тегов.
+
+**Константы**
+
+*   
+
+**Функции**
+
+*   `colorama.init(context [, availability]) -> nil` - Инициализирует библиотеку для указанного контекста.
+*   `colorama.wrap(command) -> function` - Оборачивает функцию команды для поддержки форматированного вывода через `coloramaQuery`.
+*   `colorama.of(query) -> userdata` - Возвращает специальный объект `coloramaQuery` для форматированного ответа.
+*   `colorama.quote(text) -> string` - Экранирует специальные HTML символы в тексте.
+*   `colorama.font(text, color) -> string` - Оборачивает текст в тег `<font color="...">`.
+*   `colorama.text(sep, text...) -> string` - Объединяет строки `text` через разделитель `sep`.
+*   `colorama.bold(text) -> string` - Оборачивает текст в тег `<b>`.
+*   `colorama.italic(text) -> string` - Оборачивает текст в тег `<i>`.
+*   `colorama.small(text) -> string` - Оборачивает текст в тег `<small>`.
+*   `colorama.big(text) -> string` - Оборачивает текст в тег `<big>`.
+*   `colorama.strike(text) -> string` - Оборачивает текст в тег `<strike>`.
+*   `colorama.subscript(text) -> string` - Оборачивает текст в тег `<sub>`.
+*   `colorama.h1(text) -> string` - Оборачивает текст в тег `<h1>`.
+*   `colorama.h2(text) -> string` - Оборачивает текст в тег `<h2>`.
+*   `colorama.h3(text) -> string` - Оборачивает текст в тег `<h3>`.
+*   `colorama.h4(text) -> string` - Оборачивает текст в тег `<h4>`.
+*   `colorama.h5(text) -> string` - Оборачивает текст в тег `<h5>`.
+*   `colorama.h6(text) -> string` - Оборачивает текст в тег `<h6>`.
+
+## http
+*(com.wavecat.inline.libs.http)*
+
+Библиотека для выполнения HTTP-запросов с использованием OkHttp3.
+
+```lua
+local http = require("com.wavecat.inline.libs.http")
+```
+
+**Константы**
+
+*   `http.Request` (`userdata`) - Класс `okhttp3.Request` для создания запросов.
+
+**Функции**
+
+*   `http.buildUrl(url, params) -> userdata` - Строит объект `okhttp3.HttpUrl` из базового URL и таблицы GET-параметров.
+*   `http.buildFormBody(data) -> userdata` - Строит тело запроса `okhttp3.FormBody` из таблицы данных формы.
+*   `http.buildMultipartBody(data) -> userdata` - Строит составное тело запроса `okhttp3.MultipartBody` из таблицы частей.
+*   `http.buildBody(data, mediaType) -> userdata` - Строит тело запроса `okhttp3.RequestBody` из строки и медиа-типа.
+*   `http.buildHeaders(table) -> userdata` - Строит объект `okhttp3.Headers` из таблицы заголовков.
+*   `http.call(request [, onResponse [, onFailure ] ]) -> nil` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response)` или `onFailure(call, exception)`.
+
+## utils
+*(com.wavecat.inline.libs.utils)*
+
+Набор вспомогательных утилит.
+
+```lua
+local utils = require("com.wavecat.inline.libs.utils")
+```
+
+**Функции**
+
+*   `utils.split(string, regex [, limit ]) -> table` - Разделяет строку `string` по регулярному выражению `regex` на массив строк (не более `limit` частей).
+*   `utils.escape(string) -> string` - Экранирует символы в строке, имеющие специальное значение в паттернах Lua.
+*   `utils.parseArgs(string) -> table` - Разбирает строку на массив аргументов, используя правила, схожие с Unix shell (учитывает кавычки).
+
+## utf8
+*(com.wavecat.inline.libs.utf8)*
+
+Функции для корректной работы со строками в кодировке UTF-8.
+
+```lua
+local utf8 = require("com.wavecat.inline.libs.utf8")
+```
+
+**Константы**
+
+*   `utf8.charpattern` (`string`) - Паттерн Lua, соответствующий одному символу UTF-8.
+
+**Функции**
+
+*   `utf8.len(string) -> number` - Возвращает количество символов (code points) в строке UTF-8.
+*   `utf8.sub(string, start [, end]) -> string` - Возвращает подстроку строки UTF-8, используя индексы символов (`start`, `end`), а не байт.
+
+---
