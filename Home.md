@@ -35,17 +35,12 @@ end
 ```
 
 ### Методы объекта запроса
-* ```query:getText() -> string``` - Получить текущую строку поля ввода
-
-* ```query:getExpression() -> string``` - Получить строку выражения вызова команды
-
-* ```query:getArgs() -> string``` - Получить строку аргумента команды
-
-* ```query:getAccessibilityNodeInfo() -> AccessibilityNodeInfo``` - Получить информацию о ноде поля ввода
-
-* ```query:replaceExpression(string) -> string``` - Возвращает полную исходную строку поля ввода, где выражение вызова команды (expression) заменено на replacementText. **Важно:** Этот метод не изменяет поле ввода сам по себе, он лишь возвращает измененную строку.
-
-* ```query:answer(text = "")``` - Устанавливает текст в поле ввода заместо вызова команды
+* `query:getText() -> string` - Получить текущую строку поля ввода.
+* `query:getExpression() -> string` - Получить строку выражения вызова команды.
+* `query:getArgs() -> string` - Получить строку аргумента команды.
+* `query:getAccessibilityNodeInfo() -> AccessibilityNodeInfo` - Получить информацию о ноде поля ввода.
+* `query:replaceExpression(string) -> string` - Возвращает полную исходную строку поля ввода, где выражение вызова команды (expression) заменено на replacementText. **Важно:** Этот метод не изменяет поле ввода сам по себе, он лишь возвращает измененную строку.
+* `query:answer(text = "")` - Устанавливает текст в поле ввода заместо вызова команды.
 
 ## Наблюдатель
 Функция обратного вызова, вызываемая при совпадении с маской события, указанной при регистрации наблюдателя.
@@ -53,12 +48,9 @@ end
 На вход получает экземпляр [AccessibilityNodeInfo](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo), представляющий информацию о ноде поля ввода, в котором произошло событие.
  
 **Доступные типы событий:**
-
-```inline.TYPE_TEXT_CHANGED``` - при изменении текста в поле ввода
-
-```inline.TYPE_SELECTION_CHANGED``` - при изменении позиции курсора в поле ввода
-
-```inline.TYPE_ALL_MASK``` - все события, перечисленные выше.
+`inline.TYPE_TEXT_CHANGED` - при изменении текста в поле ввода.
+`inline.TYPE_SELECTION_CHANGED` - при изменении позиции курсора в поле ввода.
+`inline.TYPE_ALL_MASK` - все события, перечисленные выше.
 
 ```lua
 -- Пример: Логирование изменений текста
@@ -80,52 +72,31 @@ end
 Представляет собой экземпляр службы `AccessibilityService` и предоставляет доступ к функциям **Android API** и управлению полями ввода. Доступен глобально во всех ваших Lua-скриптах.
 
 ### Основные методы и поля inline
-* ```inline:setText(node, text)``` - Устанавливает текст в переданной AccessibilityNodeInfo
-
-* ```inline:setSelection(node, start, end)``` - Устанавливает позицию курсора в переданной AccessibilityNodeInfo
-
-* ```inline:cut(node)``` - Вырезает текст в буфер обмена в переданной AccessibilityNodeInfo
-
-* ```inline:copy(node)``` - Копирует текст в буфер обмена в переданной AccessibilityNodeInfo
-
-* ```inline:paste(node)``` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo
-
-* ```inline:isFloatingWindowSupported() -> boolean``` - Возвращает булево значение, указывающее на поддержку плавающих окон.
-
-* ```inline:showFloatingWindow(config, builderFunction) -> FloatingWindow``` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения
-
-* ```inline:getSharedPreferences(name)``` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию
-
-* ```inline:toast(string)``` - Выводит сообщение на экран пользователю
-
-* ```inline:timerTask(function)``` - Создает объект [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask) из Lua-функции
-
-* ```inline:getTimer() -> Timer``` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`
-
-* ```inline:getDefaultSharedPreferences()``` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию
+* `inline:setText(node, text)` - Устанавливает текст в переданной AccessibilityNodeInfo.
+* `inline:setSelection(node, start, end)` - Устанавливает позицию курсора в переданной AccessibilityNodeInfo.
+* `inline:cut(node)` - Вырезает текст в буфер обмена в переданной AccessibilityNodeInfo.
+* `inline:copy(node)` - Копирует текст в буфер обмена в переданной AccessibilityNodeInfo.
+* `inline:paste(node)` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo.
+* `inline:isFloatingWindowSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
+* `inline:showFloatingWindow(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
+* `inline:getSharedPreferences(name)` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию.
+* `inline:toast(string)` - Выводит сообщение на экран пользователю.
+* `inline:timerTask(function)` - Создает объект [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask) из Lua-функции.
+* `inline:getTimer() -> Timer` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`.
+* `inline:getDefaultSharedPreferences()` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию.
 
 ## Методы модулей
-* ```module:setCategory(name)``` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений
-
-* ```module:getCategory() -> string``` - Получить текущее название категории
-
-* ```module:getFilepath() -> string``` - Получить путь к модулю
-
-* ```module:registerCommand(name, function [, description])``` - Регистрирует новую команду (см. раздел "Команды")
-
-* ```module:registerWatcher(function, mask = inline.TYPE_TEXT_CHANGED)``` - Регистрирует новый наблюдатель для указанного типа событий (см. раздел "Наблюдатели")
-
-* ```module:registerCommandFinder(function)``` - Регистрирует поиск команд
-
-* ```module:registerPreferences(sharedPreferences, function)``` - Регистрирует каталог предпочтений с указанными [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences)
-
-* ```module:registerPreferences(function)``` - Регистрирует каталог предпочтений
-
-* ```module:unregisterCommand(name)``` - Отменяет регистрацию команды по имени. Полезно для динамического управления командами модуля
-
-* ```module:unregisterWatcher(function)``` - Отменяет регистрацию наблюдателя (требуется ссылка на ту же функцию, что была передана при регистрации)
-
-* ```module:unregisterCommandFinder(function)``` - Отменяет регистрацию поиска команд по функции
+* `module:setCategory(name)` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений.
+* `module:getCategory() -> string` - Получить текущее название категории.
+* `module:getFilepath() -> string` - Получить путь к модулю.
+* `module:registerCommand(name, function [, description])` - Регистрирует новую команду (см. раздел "Команды").
+* `module:registerWatcher(function, mask = inline.TYPE_TEXT_CHANGED)` - Регистрирует новый наблюдатель для указанного типа событий (см. раздел "Наблюдатели").
+* `module:registerCommandFinder(function)` - Регистрирует поиск команд.
+* `module:registerPreferences(sharedPreferences, function)` - Регистрирует каталог предпочтений с указанными [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences).
+* `module:registerPreferences(function)` - Регистрирует каталог предпочтений.
+* `module:unregisterCommand(name)` - Отменяет регистрацию команды по имени. Полезно для динамического управления командами модуля.
+* `module:unregisterWatcher(function)` - Отменяет регистрацию наблюдателя (требуется ссылка на ту же функцию, что была передана при регистрации).
+* `module:unregisterCommandFinder(function)` - Отменяет регистрацию поиска команд по функции.
 
 ## Предпочтения пользователя
 Inline позволяет создавать два типа UI: страницы настроек (Предпочтения) и Плавающие окна. Оба используют один и тот же набор элементов интерфейса, создаваемых через таблицу-строитель.
@@ -158,9 +129,8 @@ end
 
 ### Методы для диалога предпочтений
 
-* ```builder:create(title, [sharedPreferences], builder...)``` - Создает новый диалог предпочтений
-
-* ```builder:cancel()``` - Закрыть текущий диалог предпочтений
+* `builder:create(title, [sharedPreferences], builder...)` - Создает новый диалог предпочтений.
+* `builder:cancel()``` - Закрыть текущий диалог предпочтений.
 
 ## Плавающие окна
 Позволяют отображать кастомный UI поверх других приложений. Используются для интерактивных инструментов, панелей быстрого доступа и т.д.
@@ -183,24 +153,17 @@ end)
 
 ### Настройки плавающего окна
 
-* ```autoFocus = true``` - Автофокус на элементах ввода в окне, разфокусировка при клике вне окна
-
-* ```cornerRadius = 16``` - Радиус скругления углов окна (в dp)
-
-* ```padding = {left, top, right, bottom}``` - Внутренние отступы окна (в dp)
-
-* ```noLimits = false``` - Может ли окно выходить за пределы экрана
-
-* ```transparent = false``` - Прозрачное окно
-
-* ```backgroundColor = colorInt-- по умолчанию в зависимости от темы``` - Цвет фона окна
-
-* ```sharedPreferences = prefs``` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs)
+* `autoFocus = true` - Автофокус на элементах ввода в окне, разфокусировка при клике вне окна.
+* `cornerRadius = 16` - Радиус скругления углов окна (в dp).
+* `padding = {left, top, right, bottom}` - Внутренние отступы окна (в dp).
+* `noLimits = false` - Может ли окно выходить за пределы экрана.
+* `transparent = false` - Прозрачное окно.
+* `backgroundColor = colorInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
+* `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs).
 
 ### Методы для плавающего окна
 _Внутри builderFunction плавающего окна_
-
-* ```ui:close()``` - Закрыть окно
+* `ui:close()` - Закрыть окно.
 
 ## Элементы интерфейса
 Для создания предпочтений и пользовательского интерфейса, передается таблица `Builder`, предоставляющий методы для создания различных элементов интерфейса.
@@ -208,95 +171,76 @@ _Внутри builderFunction плавающего окна_
 #### Button 
 _Унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton)_
 
-* ```builder.button(text, function)``` - Конструктор с слушателем
+* `builder.button(text, function)` - Конструктор с слушателем.
+* `builder.button(text)` - Конструктор.
 
-* ```builder.button(text)``` - Конструктор
-
-* ```button:setListener(function)``` - Установить слушатель кнопки, возвращает себя
+* `button:setListener(function)` - Установить слушатель кнопки, возвращает себя.
 
 #### CheckBox 
 _Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)_
 
-* ```builder.checkBox(sharedKey, text)``` - Конструктор
+* `builder.checkBox(sharedKey, text)` - Конструктор.
+* `builder.checkBox(text, function)` - Конструктор с слушателем.
+* `builder.checkBox(text)` - Конструктор.
 
-* ```builder.checkBox(text, function)``` - Конструктор с слушателем
-
-* ```builder.checkBox(text)``` - Конструктор
-
-* ```checkBox:setListener(function)``` - Установить слушатель, возвращает себя
-
-* ```checkBox:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя
-
-* ```checkBox:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
+* `checkBox:setListener(function)` - Установить слушатель, возвращает себя.
+* `checkBox:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
+* `checkBox:setDefault(boolean)` - Установить значение по умолчанию, возвращает себя.
 
 #### SeekBar 
 _Унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar)_
 
-* ```builder.seekBar(sharedKey, max)``` - Конструктор с указанием максимального значения
+* `builder.seekBar(sharedKey, max)` - Конструктор с указанием максимального значения.
+* `builder.seekBar(onStopTracking, max)` - Конструктор с слушателем.
+* `builder.seekBar(onStopTracking)` - Конструктор с слушателем.
 
-* ```builder.seekBar(onStopTracking, max)``` - Конструктор с слушателем
-
-* ```builder.seekBar(onStopTracking)``` - Конструктор с слушателем
-
-* ```seekBar:setOnStopTracking(function)``` - Установить слушатель остановки перемещения ползунка, возвращает себя
-
-* ```seekBar:setOnProgressChanged(function)``` - Установить слушатель изменения прогресса, возвращает себя
-
-* ```seekBar:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя
-
-* ```seekBar:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
+* `seekBar:setOnStopTracking(function)` - Установить слушатель остановки перемещения ползунка, возвращает себя.
+* `seekBar:setOnProgressChanged(function)` - Установить слушатель изменения прогресса, возвращает себя.
+* `seekBar:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
+* `seekBar:setDefault(boolean)` - Установить значение по умолчанию, возвращает себя.
 
 #### Spinner 
 _Унаследован от [AppCompatSpinner](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSpinner)_
 
-* ```builder.spinner(sharedKey, choices)``` - Конструктор с указанием ключа предпочтения и списка вариантов.
+* `builder.spinner(sharedKey, choices)` - Конструктор с указанием ключа предпочтения и списка вариантов.
+* `builder.spinner(choices, listener)` - Конструктор с указанием списка вариантов и слушателя.
 
-* ```builder.spinner(choices, listener)``` - Конструктор с указанием списка вариантов и слушателя.
-
-* ```spinner:setListener(function)``` - Установить слушатель выбора, возвращает себя.
-
-* ```spinner:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя.
+* `spinner:setListener(function)` - Установить слушатель выбора, возвращает себя.
+* `spinner:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
 
 #### Text
 _Унаследован от [AppCompatTextView](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView)_
 
-* ```builder.text(text)``` - Конструктор с указанием текста для отображения.
-
-* ```"Text"``` - Строка в Lua также интерпретируется как текстовый элемент 
+* `builder.text(text)` - Конструктор с указанием текста для отображения.
+* `"Text"` - Строка в Lua также интерпретируется как текстовый элемент.
 
 #### TextInput
 _Унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)_
 
-* ```builder.textInput(sharedKey, hint)``` - Конструктор с указанием ключа предпочтения и подсказки.
+* `builder.textInput(sharedKey, hint)` - Конструктор с указанием ключа предпочтения и подсказки.
+* `builder.textInput(hint, listener)` - Конструктор с указанием подсказки и слушателя.
+* `builder.textInput(hint)` - Конструктор с указанием только подсказки.
 
-* ```builder.textInput(hint, listener)``` - Конструктор с указанием подсказки и слушателя.
-
-* ```builder.textInput(hint)``` - Конструктор с указанием только подсказки.
-
-* ```textInput:setListener(function)``` - Установить слушатель ввода, возвращает себя.
-
-* ```textInput:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя.
-
-* ```textInput:setDefault(string)``` - Установить значение по умолчанию, возвращает себя.
+* `textInput:setListener(function)` - Установить слушатель ввода, возвращает себя.
+* `textInput:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
+* `textInput:setDefault(string)` - Установить значение по умолчанию, возвращает себя.
 
 #### Column (Вертикальное расположение)
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
-* ```builder.column(views)``` - Конструктор для создания вертикальной колонки, принимающий таблицу `views`, содержащую элементы интерфейса.
-
-* ```{}``` (внутри Row или по умолчанию) - Создает колонку элементов, внутри строки элементов
+* `builder.column(views)` - Конструктор для создания вертикальной колонки, принимающий таблицу `views`, содержащую элементы интерфейса.
+* `{}` (внутри Row или по умолчанию) - Создает колонку элементов, внутри строки элементов.
 
 #### Row (Горизонтальное расположение)
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
-* ```builder.row(views)``` - Конструктор для создания горизонтальной строки, принимающий таблицу `views`, содержащую элементы интерфейса.
-
-* ```{}``` (внутри Column) - Создает строку элементов, внутри колонки элементов
+* `builder.row(views)` - Конструктор для создания горизонтальной строки, принимающий таблицу `views`, содержащую элементы интерфейса.
+* `{}` (внутри Column) - Создает строку элементов, внутри колонки элементов.
 
 #### Spacer (Разделитель/Отступ)
 Унаследован от [View](https://developer.android.com/reference/android/view/View)
 
-* ```builder.spacer(padding)``` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
+* `builder.spacer(padding)` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
 
 ## Встроенные библиотеки
 
