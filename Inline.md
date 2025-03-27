@@ -103,6 +103,8 @@ end
 Inline позволяет создавать два типа UI: страницы настроек (Предпочтения) и Плавающие окна. Оба используют один и тот же набор элементов интерфейса, создаваемых через таблицу-строитель.
 
 ```lua
+local prefs = inline:getDefaultSharedPreferences()
+
 local function getPreferences(builder)
     return {
         builder.checkBox("my_module_enabled", "Включить фичу X"):setDefault(true),
@@ -116,10 +118,9 @@ return function(module)
     module:registerPreferences(getPreferences)
      -- Пример чтения настройки в команде
     module:registerCommand("doFeatureX", function(_, query)
-        local currentPrefs = inline:getSharedPreferences(PREFS_NAME)
-        local isEnabled = currentPrefs:getBoolean("my_module_enabled", true) -- Читаем значение
+        local isEnabled = prefs:getBoolean("my_module_enabled", true) -- Читаем значение
         if isEnabled then
-            local apiKey = currentPrefs:getString("user_api_key", "")
+            local apiKey = prefs:getString("user_api_key", "")
             query:answer("Фича X включена! API Ключ: " .. apiKey)
         else
             query:answer("Фича X отключена в настройках.")
