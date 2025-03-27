@@ -306,9 +306,9 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 Инструмент для форматирования текста с использованием HTML-подобных тегов.
 
 * `colorama.newline` (`string`) - Строка для переноса (`<br>`).
-* `colorama.init(context [, availability]) -> nil` - Инициализирует библиотеку для указанного контекста.
+* `colorama.init(availability)` - Позволяет отключить форматирование
 * `colorama.wrap(command) -> function` - Оборачивает функцию команды для поддержки форматированного вывода через `coloramaQuery`.
-* `colorama.of(query) -> userdata` - Возвращает специальный объект `coloramaQuery` для форматированного ответа.
+* `colorama.of(query) -> ColoramaQuery` - Возвращает специальный объект `coloramaQuery` для форматированного ответа.
 * `colorama.quote(text) -> string` - Экранирует специальные HTML символы в тексте.
 * `colorama.font(text, color) -> string` - Оборачивает текст в тег `<font color="...">`.
 * `colorama.text(sep, text...) -> string` - Объединяет строки `text` через разделитель `sep`.
@@ -328,13 +328,13 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 ### http
 Библиотека для выполнения HTTP-запросов с использованием OkHttp3.
 
-* `http.Request` (`userdata`) - Класс `okhttp3.Request` для создания запросов.
-* `http.buildUrl(url, params) -> userdata` - Строит объект `okhttp3.HttpUrl` из базового URL и таблицы GET-параметров.
-* `http.buildFormBody(data) -> userdata` - Строит тело запроса `okhttp3.FormBody` из таблицы данных формы.
-* `http.buildMultipartBody(data) -> userdata` - Строит составное тело запроса `okhttp3.MultipartBody` из таблицы частей.
-* `http.buildBody(data, mediaType) -> userdata` - Строит тело запроса `okhttp3.RequestBody` из строки и медиа-типа.
-* `http.buildHeaders(table) -> userdata` - Строит объект `okhttp3.Headers` из таблицы заголовков.
-* `http.call(request [, onResponse [, onFailure ] ]) -> nil` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response)` или `onFailure(call, exception)`.
+* `http.Request` - Класс `okhttp3.Request` для создания запросов.
+* `http.buildUrl(url, params) -> okhttp3.HttpUrl` - Строит объект `okhttp3.HttpUrl` из базового URL и таблицы GET-параметров.
+* `http.buildFormBody(data) -> okhttp3.FormBody` - Строит тело запроса `okhttp3.FormBody` из таблицы данных формы.
+* `http.buildMultipartBody(data) -> okhttp3.MultipartBody` - Строит составное тело запроса `okhttp3.MultipartBody` из таблицы частей.
+* `http.buildBody(data, mediaType) -> okhttp3.RequestBody` - Строит тело запроса `okhttp3.RequestBody` из строки и медиа-типа.
+* `http.buildHeaders(table) -> okhttp3.Headers` - Строит объект `okhttp3.Headers` из таблицы заголовков.
+* `http.call(request [, onResponse [, onFailure ] ])` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response)` или `onFailure(call, exception)`.
 
 ### utils
 Набор вспомогательных утилит.
