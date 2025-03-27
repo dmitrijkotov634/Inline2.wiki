@@ -207,17 +207,17 @@ end
 
 #### TextInput (унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout))
 
-```builder.textInput(sharedKey, hint)``` - Конструктор с указанием ключа предпочтения и подсказки.
+* ```builder.textInput(sharedKey, hint)``` - Конструктор с указанием ключа предпочтения и подсказки.
 
-```builder.textInput(hint, listener)``` - Конструктор с указанием подсказки и слушателя.
+* ```builder.textInput(hint, listener)``` - Конструктор с указанием подсказки и слушателя.
 
-```builder.textInput(hint)``` - Конструктор с указанием только подсказки.
+* ```builder.textInput(hint)``` - Конструктор с указанием только подсказки.
 
-```textInput:setListener(function)``` - Установить слушатель ввода, возвращает себя.
+* ```textInput:setListener(function)``` - Установить слушатель ввода, возвращает себя.
 
-```textInput:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя.
+* ```textInput:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя.
 
-```textInput:setDefault(string)``` - Установить значение по умолчанию, возвращает себя.
+* ```textInput:setDefault(string)``` - Установить значение по умолчанию, возвращает себя.
 
 #### Column (унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout))
 
