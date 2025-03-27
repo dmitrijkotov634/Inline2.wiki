@@ -305,6 +305,22 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 ### colorama
 Инструмент для форматирования текста с использованием HTML-подобных тегов.
 
+```lua
+require "colorama"
+
+local function hellocmd(_, query)
+  -- Форматируем вывод с использованием colorama
+  local formattedText = colorama.bold("Привет, ") .. colorama.italic("мир") .. colorama.font("!", "red")
+
+  -- Отправляем отформатированный текст в поле ввода
+  query:answer(formattedText)
+end
+
+return function(module)
+  module:registerCommand("hello_colored", colorama.wrap(hellocmd), "Prints a formatted hello world message.")
+end
+```
+
 * `colorama.newline` (`string`) - Строка для переноса (`<br>`).
 * `colorama.init(availability)` - Позволяет отключить форматирование
 * `colorama.wrap(command) -> function` - Оборачивает функцию команды для поддержки форматированного вывода через `coloramaQuery`.
@@ -334,18 +350,109 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 * `http.buildMultipartBody(data) -> okhttp3.MultipartBody` - Строит составное тело запроса `okhttp3.MultipartBody` из таблицы частей.
 * `http.buildBody(data, mediaType) -> okhttp3.RequestBody` - Строит тело запроса `okhttp3.RequestBody` из строки и медиа-типа.
 * `http.buildHeaders(table) -> okhttp3.Headers` - Строит объект `okhttp3.Headers` из таблицы заголовков.
+* `http.newBuilder() -> okhttp3.OkHttpClient` - Возвращает новый `OkHttpClient.Builder`.
+* `http(client) -> table` - Возвращает новую таблицу http с указанным `OkHttpClient`.
 * `http.call(request [, onResponse [, onFailure ] ])` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response)` или `onFailure(call, exception)`.
 
 ### utils
 Набор вспомогательных утилит.
 
+```lua
+require "utils"
+
+local function addOne(node, query)
+  local num = tonumber(query:getArgs())
+
+  if num then
+    query:answer(tostring(num + 1))
+  else
+    query:answer("Invalid number")
+  end
+end
+
+return function(module)
+  module:registerCommand("addone", utils.hasArgs(addOne), "Adds 1 to a number")
+end
+```
+
 * `utils.split(string, regex [, limit ]) -> table` - Разделяет строку `string` по регулярному выражению `regex` на массив строк (не более `limit` частей).
 * `utils.escape(string) -> string` - Экранирует символы в строке, имеющие специальное значение в паттернах Lua.
 * `utils.parseArgs(string) -> table` - Разбирает строку на массив аргументов, используя правила, схожие с Unix shell (учитывает кавычки).
+* `utils.command(command, count [, error]) -> function` - Оборачивает команду с целью проверки количества аргументов, предварительно их разделив как в 
+* `utils.hasArgs(command [, error]) -> function` - То же самое, что и `utils.command`, но деление на аргументы не происходит, проверяется наличие любого текста после имени команды.  Если текст присутствует, вызывается `command`; иначе вызывается `error` (или стандартное сообщение об ошибке "Empty argument").  В `command` не передается таблица аргументов.
 
-### utf8 `require 'iutf8' `
+### utf8 `require 'iutf8'`
 Функции для корректной работы со строками в кодировке UTF-8.
 
 * `utf8.charpattern` (`string`) - Паттерн Lua, соответствующий одному символу UTF-8.
 * `utf8.len(string) -> number` - Возвращает количество символов (code points) в строке UTF-8.
 * `utf8.sub(string, start [, end]) -> string` - Возвращает подстроку строки UTF-8, используя индексы символов (`start`, `end`), а не байт.
+* `utf8.lower(string) -> string` - Преобразует строку в нижний регистр.
+* `utf8.upper(string) -> string` - Преобразует строку в верхний регистр.
+* `utf8.char(...) -> string` - Создает строку из последовательности кодов символов Unicode.  Принимает переменное количество числовых аргументов, каждый из которых представляет собой код символа.
+* `utf8.isLower(string) -> boolean` - Проверяет, состоит ли строка только из символов в нижнем регистре (и не состоит только из символов в верхнем регистре).
+* `utf8.isUpper(string) -> boolean` - Проверяет, состоит ли строка только из символов в верхнем регистре (и не состоит только из символов в нижнем регистре).
+
+### json
+Кодировщик и декодер JSON.
+
+```lua
+require "json"
+
+-- Преобразование таблицы в JSON строку
+local data = { name = "Alice", age = 30 }
+local jsonString = json.dump(data)
+print(jsonString) -- Выведет: {"name":"Alice","age":30}
+
+-- Преобразование JSON строки в таблицу
+local parsedData = json.load('{"name":"Bob", "age": 25}')
+print(parsedData.name) -- Выведет: Bob
+print(parsedData.age) -- Выведет: 25
+```
+
+*   `json.emptyObject (userdata)` - Пустой JSON объект.
+*   `json.null (userdata)` - JSON null.
+*   `json.dump(table) -> string` - Сериализует Lua таблицу в JSON строку.
+*   `json.load(string) -> table` - Десериализует JSON строку в Lua таблицу.
+*   `json.dumpObject(table) -> userdata` - Сериализует Lua таблицу в JSON объект (JSONObject или JSONArray).
+*   `json.loadObject(object) -> table` - Десериализует JSON объект (JSONObject или JSONArray) в Lua таблицу.
+
+Хорошо, тогда документация будет следующей:
+
+### menu
+Библиотека для создания интерактивных текстовых меню в Inline.
+
+```lua
+require "menu"
+
+local function showGreeting(_, query)
+    query:answer("Hello from the greeting menu!")
+end
+
+local function mainMenu(query)
+    local items = {
+        "Main Menu:\n",
+        { caption = "[Greet]", action = showGreeting },
+        " ",
+        { caption = "[Exit]", action = function(_, query) query:answer() end },
+    }
+    menu.create(query, items)
+end
+
+return function(module)
+    module:registerCommand("mainmenu", mainMenu, "Displays the main menu")
+end
+```
+
+*   `menu.create(query, items [, cancelAction])` - Создает текстовое меню и заменяет текст команды результатом.
+
+    *   `query (object)`: Объект запроса (`query`) из Inline, представляющий текстовое поле, в котором вызывается меню. Меню заменяет текст команды, вызвавшей его.
+    *   `items (table)`: Таблица, описывающая структуру меню. Каждый элемент таблицы может быть строкой (для простого текста) или таблицей (для интерактивного элемента меню).
+    *   `cancelAction (function)`:  Функция, которая будет вызвана, если меню будет прервано, по умолчанию удаление меню
+
+    **Формат элементов `items`:**
+
+    *   **Строка**: Отображает простой текст в меню.
+    *   **Таблица**: Представляет интерактивный элемент меню. Должна содержать следующие поля:
+        *   `caption (string)`: Текст, отображаемый для этого элемента меню.
+        *   `action (function)`: Функция, которая будет вызвана, когда пользователь выберет этот элемент меню. Функция должна принимать объект `query`.
