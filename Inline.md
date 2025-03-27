@@ -176,6 +176,7 @@ _Унаследован от [MaterialButton](https://developer.android.com/refe
 
 * `button:setListener(function)` - Установить слушатель кнопки, возвращает себя.
 
+
 #### CheckBox 
 _Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)_
 
