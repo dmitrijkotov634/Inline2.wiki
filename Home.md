@@ -175,6 +175,7 @@ end
 ```checkBox:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
 
 #### SeekBar (унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar))
+
 ```builder.seekBar(sharedKey, max)``` - Конструктор с указанием максимального значения
 
 ```builder.seekBar(onStopTracking, max)``` - Конструктор с слушателем
@@ -204,7 +205,7 @@ end
 
 ```"Text"``` - Возможно использование строки для создания элемента текста
 
-#### TextInput (унаследован от [[TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout))
+#### TextInput (унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout))
 
 ```builder.textInput(sharedKey, hint)``` - Конструктор с указанием ключа предпочтения и подсказки.
 
@@ -218,18 +219,28 @@ end
 
 ```textInput:setDefault(string)``` - Установить значение по умолчанию, возвращает себя.
 
-#### Column (унаследован от [[LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)](https://developer.android.com/reference/android/widget/LinearLayout))
+#### Column (унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout))
 
 ```builder.column(views)``` - Конструктор для создания вертикальной колонки, принимающий таблицу `views`, содержащую элементы интерфейса.
 
 ```{}``` - Создает колонку элементов, внутри строки элементов
 
-#### Row (унаследован от [[LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)](https://developer.android.com/reference/android/widget/LinearLayout))
+#### Row (унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout))
 
 ```builder.row(views)``` - Конструктор для создания горизонтальной строки, принимающий таблицу `views`, содержащую элементы интерфейса.
 
 ```{}``` - Создает строку элементов, внутри колонки элементов
 
-#### Spacer (унаследован от [[View](https://developer.android.com/reference/android/view/View)](https://developer.android.com/reference/android/view/View))
+#### Spacer (унаследован от [View](https://developer.android.com/reference/android/view/View))
 
 ```builder.spacer(padding)``` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
+
+#### Методы `Builder` для диалога предпочтений
+
+```builder:create(title, [sharedPreferences], builder...)``` - Создает новый диалог предпочтений
+
+```builder:cancel()``` - Закрыть диалог предпочтений
+
+#### Методы `Builder` для плавающего окна
+
+```builder:close()``` - Закрыть окно
