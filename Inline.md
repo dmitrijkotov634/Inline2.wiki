@@ -104,9 +104,9 @@ Inline позволяет создавать два типа UI: страниц�
 ```lua
 local function getPreferences(builder)
     return {
-        builder:checkBox("my_module_enabled", "Включить фичу X"):setDefault(true),
-        builder:textInput("user_api_key", "API Ключ пользователя"),
-        builder:seekBar("update_interval", 100):setDefault(30) -- Пример с SeekBar
+        builder.checkBox("my_module_enabled", "Включить фичу X"):setDefault(true),
+        builder.textInput("user_api_key", "API Ключ пользователя"),
+        builder.seekBar("update_interval", 100):setDefault(30) -- Пример с SeekBar
     }
 end
 
