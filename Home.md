@@ -1,7 +1,8 @@
-# Модули
-Inline имеет модульную архитектуру, позволяющую добавлять уникальные функции в приложение.
+# Введение
+**Inline** — это фреймворк на базе службы специальных возможностей Android (Accessibility Service), позволяющий расширять и автоматизировать взаимодействие с полями ввода текста. С помощью модулей, написанных на Lua (совместимых с Lua 5.2), вы можете добавлять пользовательские команды, автоматизировать ввод, создавать пользовательские интерфейсы и многое другое.
 
-Каждый модуль представляет собой Lua-файл, совместимый с Lua 5.2. Инициализация модуля осуществляется через функцию, которая возвращается из этого файла.
+# Модули
+Каждый модуль представляет собой отдельный Lua-файл (.lua), расположенный в директории модулей Inline `/sdcard/inline` или во внутренней директории приложения.
 
 ## Hello world!
 ```lua
@@ -34,15 +35,15 @@ end
 ```
 
 ### Методы объекта запроса
-* ```query:getText()``` - Получить текущую строку поля ввода
+* ```query:getText() -> string``` - Получить текущую строку поля ввода
 
-* ```query:getExpression()``` - Получить строку выражения вызова команды
+* ```query:getExpression() -> string``` - Получить строку выражения вызова команды
 
-* ```query:getArgs()``` - Получить строку аргумента команды
+* ```query:getArgs() -> string``` - Получить строку аргумента команды
 
-* ```query:getAccessibilityNodeInfo()``` - Получить информацию о ноде поля ввода
+* ```query:getAccessibilityNodeInfo() -> AccessibilityNodeInfo``` - Получить информацию о ноде поля ввода
 
-* ```query:replaceExpression(string)``` - Возвращает текст поля ввода с замененным выражением вызова команды, что может быть полезно для получения текста за вызовом команды.
+* ```query:replaceExpression(string) -> string``` - Возвращает полную исходную строку поля ввода, где выражение вызова команды (expression) заменено на replacementText. **Важно:** Этот метод не изменяет поле ввода сам по себе, он лишь возвращает измененную строку.
 
 * ```query:answer(text = "")``` - Устанавливает текст в поле ввода заместо вызова команды
 
@@ -60,19 +61,23 @@ end
 ```inline.TYPE_ALL_MASK``` - все события, перечисленные выше.
 
 ```lua
-local function demo(input)
-    inline:setText(input, "") -- недопустили ввод в поле ввода
+-- Пример: Логирование изменений текста
+local function logger(input)
+    local text = input:getText()
+    if text ~= nil and text.toString ~= nil then
+        text = text:toString()
+        inline:toast("Текст изменен в поле: " .. text)
+    end
 end
 
 return function(module)
-    module:registerWatcher(demo, inline.TYPE_TEXT_CHANGED)
+   -- Регистрируем наблюдатель только для изменений текста
+    module:registerWatcher(logger, inline.TYPE_TEXT_CHANGED)
 end
 ```
 
 ## Глобальный объект inline
-Представляет собой экземпляр службы Android с набором вспомогательных функций для управления полями ввода и регистрации модулей.
-
-Унаследован от [AccessibilityService](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService).
+Представляет собой экземпляр службы `AccessibilityService` и предоставляет доступ к функциям **Android API** и управлению полями ввода. Доступен глобально во всех ваших Lua-скриптах.
 
 ### Основные методы и поля inline
 * ```inline:setText(node, text)``` - Устанавливает текст в переданной AccessibilityNodeInfo
@@ -85,42 +90,30 @@ end
 
 * ```inline:paste(node)``` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo
 
-* ```inline:createEnvironment()``` - Создает Lua среду
+* ```inline:isFloatingWindowSupported() -> boolean``` - Возвращает булево значение, указывающее на поддержку плавающих окон.
 
-* ```inline:isFloatingWindowSupported()``` - Возвращает булево значение, указывающее на поддержку плавающих окон.
-
-* ```inline:showFloatingWindow(config, function)``` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения
-
-* ```inline:loadModules()``` - Загружает модули 
+* ```inline:showFloatingWindow(config, builderFunction) -> FloatingWindow``` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения
 
 * ```inline:getSharedPreferences(name)``` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию
 
 * ```inline:toast(string)``` - Выводит сообщение на экран пользователю
 
-* ```inline:timerTask(function)``` - Создает задачу таймера из функции, возвращает [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask)
+* ```inline:timerTask(function)``` - Создает объект [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask) из Lua-функции
 
-* ```inline:getTimer()``` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer)
+* ```inline:getTimer() -> Timer``` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`
 
 * ```inline:getDefaultSharedPreferences()``` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию
-
-* ```inline:getAllCommands()``` - HashMap команд
-
-* ```inline:getAllWatchers()``` - HashMap наблюдателей
-
-* ```inline:getAllPreferences()``` - HashMap предпочтений
-
-* ```inline:getAllCommandFinders()``` - HashSet поиска команд
 
 ## Методы модулей
 * ```module:setCategory(name)``` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений
 
-* ```module:getCategory()``` - Получить текущее название категории
+* ```module:getCategory() -> string``` - Получить текущее название категории
 
-* ```module:getFilepath()``` - Получить путь к модулю
+* ```module:getFilepath() -> string``` - Получить путь к модулю
 
-* ```module:registerCommand(name, function [, description])``` - Регистрирует новую команду
+* ```module:registerCommand(name, function [, description])``` - Регистрирует новую команду (см. раздел "Команды")
 
-* ```module:registerWatcher(function, mask = inline.TYPE_TEXT_CHANGED)``` - Регистрирует новый наблюдатель для указанного типа событий
+* ```module:registerWatcher(function, mask = inline.TYPE_TEXT_CHANGED)``` - Регистрирует новый наблюдатель для указанного типа событий (см. раздел "Наблюдатели")
 
 * ```module:registerCommandFinder(function)``` - Регистрирует поиск команд
 
@@ -128,26 +121,38 @@ end
 
 * ```module:registerPreferences(function)``` - Регистрирует каталог предпочтений
 
-* ```module:unregisterCommand(name)``` - Отменяет регистрацию команды по имени
+* ```module:unregisterCommand(name)``` - Отменяет регистрацию команды по имени. Полезно для динамического управления командами модуля
 
-* ```module:unregisterWatcher(function)``` - Отменяет регистрацию наблюдателя по функции
+* ```module:unregisterWatcher(function)``` - Отменяет регистрацию наблюдателя (требуется ссылка на ту же функцию, что была передана при регистрации)
 
 * ```module:unregisterCommandFinder(function)``` - Отменяет регистрацию поиска команд по функции
 
 ## Предпочтения пользователя
-Меню предпочтений доступно через контекстное меню приложения и представляет собой списки по категориям, содержащие различные элементы интерфейса. Плавающие окна могут использовать те же элементы интерфейса, что и меню предпочтений.
+Inline позволяет создавать два типа UI: страницы настроек (Предпочтения) и Плавающие окна. Оба используют один и тот же набор элементов интерфейса, создаваемых через таблицу-строитель.
 
 ```lua
 local function getPreferences(builder)
     return {
-        builder.checkBox("prefs_key1", "Example Checkbox 1"),
-        builder.checkBox("prefs_key2", "Example Checkbox 2"):setDefault(true),
-        builder.textInput("prefs_key3", "Enter Text Here")
+        builder:checkBox("my_module_enabled", "Включить фичу X"):setDefault(true),
+        builder:textInput("user_api_key", "API Ключ пользователя"),
+        builder:seekBar("update_interval", 100):setDefault(30) -- Пример с SeekBar
     }
 end
 
 return function(module)
+    module:setCategory("Мой Супер Модуль")
     module:registerPreferences(getPreferences)
+     -- Пример чтения настройки в команде
+    module:registerCommand("doFeatureX", function(_, query)
+        local currentPrefs = inline:getSharedPreferences(PREFS_NAME)
+        local isEnabled = currentPrefs:getBoolean("my_module_enabled", true) -- Читаем значение
+        if isEnabled then
+            local apiKey = currentPrefs:getString("user_api_key", "")
+            query:answer("Фича X включена! API Ключ: " .. apiKey)
+        else
+            query:answer("Фича X отключена в настройках.")
+        end
+    end, "Выполнить фичу X, если включена")
 end
 ```
 
@@ -155,9 +160,11 @@ end
 
 * ```builder:create(title, [sharedPreferences], builder...)``` - Создает новый диалог предпочтений
 
-* ```builder:cancel()``` - Закрыть диалог предпочтений
+* ```builder:cancel()``` - Закрыть текущий диалог предпочтений
 
 ## Плавающие окна
+Позволяют отображать кастомный UI поверх других приложений. Используются для интерактивных инструментов, панелей быстрого доступа и т.д.
+
 ```lua
 inline:showFloatingWindow({ noLimits = true }, function(ui)
     return {
@@ -176,21 +183,22 @@ end)
 
 ### Настройки плавающего окна
 
-* ```autoFocus = true``` - Автоматическая фокусировка на окне при нажатии на элементы ввода и разфокусировка при нажатии вне окна
+* ```autoFocus = true``` - Автофокус на элементах ввода в окне, разфокусировка при клике вне окна
 
-* ```cornerRadius = 16``` - Закругление окна
+* ```cornerRadius = 16``` - Радиус скругления углов окна (в dp)
 
-* ```padding = {16, 16, 16, 16}``` - Отступ элементов в окне
+* ```padding = {left, top, right, bottom}``` - Внутренние отступы окна (в dp)
 
 * ```noLimits = false``` - Может ли окно выходить за пределы экрана
 
 * ```transparent = false``` - Прозрачное окно
 
-* ```backgroundColor -- по умолчанию в зависимости от темы``` - Цвет фона окна
+* ```backgroundColor = colorInt-- по умолчанию в зависимости от темы``` - Цвет фона окна
 
-* ```sharedPreferences -- по умолчанию``` - SharedPreferences
+* ```sharedPreferences = prefs``` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs)
 
 ### Методы для плавающего окна
+_Внутри builderFunction плавающего окна_
 
 * ```ui:close()``` - Закрыть окно
 
@@ -254,7 +262,7 @@ _Унаследован от [AppCompatTextView](https://developer.android.com/r
 
 * ```builder.text(text)``` - Конструктор с указанием текста для отображения.
 
-* ```"Text"``` - Возможно использование строки для создания элемента текста
+* ```"Text"``` - Строка в Lua также интерпретируется как текстовый элемент 
 
 #### TextInput
 _Унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)_
@@ -271,21 +279,21 @@ _Унаследован от [TextInputLayout](https://developer.android.com/ref
 
 * ```textInput:setDefault(string)``` - Установить значение по умолчанию, возвращает себя.
 
-#### Column
+#### Column (Вертикальное расположение)
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
 * ```builder.column(views)``` - Конструктор для создания вертикальной колонки, принимающий таблицу `views`, содержащую элементы интерфейса.
 
-* ```{}``` - Создает колонку элементов, внутри строки элементов
+* ```{}``` (внутри Row или по умолчанию) - Создает колонку элементов, внутри строки элементов
 
-#### Row
+#### Row (Горизонтальное расположение)
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
 * ```builder.row(views)``` - Конструктор для создания горизонтальной строки, принимающий таблицу `views`, содержащую элементы интерфейса.
 
-* ```{}``` - Создает строку элементов, внутри колонки элементов
+* ```{}``` (внутри Column) - Создает строку элементов, внутри колонки элементов
 
-#### Spacer
+#### Spacer (Разделитель/Отступ)
 Унаследован от [View](https://developer.android.com/reference/android/view/View)
 
 * ```builder.spacer(padding)``` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
