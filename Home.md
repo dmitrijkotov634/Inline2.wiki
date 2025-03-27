@@ -154,14 +154,18 @@ end
 ### Интерфейс 
 Для создания предпочтений и пользовательского интерфейса, передается таблица `Builder`, предоставляющий методы для создания различных элементов интерфейса.
 
-#### Button (унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton))
+#### Button 
+_Унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton))_
+
 * ```builder.button(text, function)``` - Конструктор с слушателем
 
 * ```builder.button(text)``` - Конструктор
 
 * ```button:setListener(function)``` - Установить слушатель кнопки, возвращает себя
 
-#### CheckBox (унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox))
+#### CheckBox 
+_Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox))_
+
 * ```builder.checkBox(sharedKey, text)``` - Конструктор
 
 * ```builder.checkBox(text, function)``` - Конструктор с слушателем
@@ -174,7 +178,8 @@ end
 
 * ```checkBox:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
 
-#### SeekBar (унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar))
+#### SeekBar 
+_Унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar))_
 
 * ```builder.seekBar(sharedKey, max)``` - Конструктор с указанием максимального значения
 
@@ -190,7 +195,9 @@ end
 
 * ```seekBar:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
 
-#### Spinner (унаследован от [AppCompatSpinner](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSpinner))
+#### Spinner 
+_Унаследован от [AppCompatSpinner](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSpinner))_
+
 * ```builder.spinner(sharedKey, choices)``` - Конструктор с указанием ключа предпочтения и списка вариантов.
 
 * ```builder.spinner(choices, listener)``` - Конструктор с указанием списка вариантов и слушателя.
@@ -199,13 +206,15 @@ end
 
 * ```spinner:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя.
 
-#### Text (унаследован от [AppCompatTextView](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView))
+#### Text
+_Унаследован от [AppCompatTextView](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView))_
 
 * ```builder.text(text)``` - Конструктор с указанием текста для отображения.
 
 * ```"Text"``` - Возможно использование строки для создания элемента текста
 
-#### TextInput (унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout))
+#### TextInput
+_Унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)_
 
 * ```builder.textInput(sharedKey, hint)``` - Конструктор с указанием ключа предпочтения и подсказки.
 
@@ -219,13 +228,15 @@ end
 
 * ```textInput:setDefault(string)``` - Установить значение по умолчанию, возвращает себя.
 
-#### Column (унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout))
+#### Column
+_Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
 * ```builder.column(views)``` - Конструктор для создания вертикальной колонки, принимающий таблицу `views`, содержащую элементы интерфейса.
 
 * ```{}``` - Создает колонку элементов, внутри строки элементов
 
-#### Row (унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout))
+#### Row
+_Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
 * ```builder.row(views)``` - Конструктор для создания горизонтальной строки, принимающий таблицу `views`, содержащую элементы интерфейса.
 
