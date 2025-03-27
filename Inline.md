@@ -383,7 +383,7 @@ local function showGreeting(_, query)
     query:answer("Hello from the greeting menu!")
 end
 
-local function mainMenu(query)
+local function mainMenu(_, query)
     local items = {
         "Main Menu:\n",
         { caption = "[Greet]", action = showGreeting },
