@@ -151,11 +151,54 @@ return function(module)
 end
 ```
 
-### Интерфейс 
+### Методы `Builder` для диалога предпочтений
+
+* ```builder:create(title, [sharedPreferences], builder...)``` - Создает новый диалог предпочтений
+
+* ```builder:cancel()``` - Закрыть диалог предпочтений
+
+## Плавающие окна
+```lua
+inline:showFloatingWindow({ noLimits = true }, function(ui)
+    return {
+        "Text",
+        {
+            ui.button("Info", function()
+            end),
+            ui.spacer(8),
+            ui.button("Close", function()
+               ui:close()
+            end)
+         }
+    }
+end)
+```
+
+### Настройки плавающего окна
+
+* ```autoFocus = true``` - Автоматическая фокусировка на окне при нажатии на элементы ввода и разфокусировка при нажатии вне окна
+
+* ```cornerRadius = 16``` - Закругление окна
+
+* ```padding = {16, 16, 16, 16}``` - Отступ элементов в окне
+
+* ```noLimits = false``` - Может ли окно выходить за пределы экрана
+
+* ```transparent = false``` - Прозрачное окно
+
+* ```backgroundColor -- по умолчанию в зависимости от темы``` - Цвет фона окна
+
+* ```sharedPreferences -- по умолчанию``` - SharedPreferences
+
+### Методы `Builder` для плавающего окна
+
+* ```builder:close()``` - Закрыть окно
+
+## Элементы интерфейса
 Для создания предпочтений и пользовательского интерфейса, передается таблица `Builder`, предоставляющий методы для создания различных элементов интерфейса.
 
 #### Button 
-_Унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton))_
+_Унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton)_
 
 * ```builder.button(text, function)``` - Конструктор с слушателем
 
@@ -164,7 +207,7 @@ _Унаследован от [MaterialButton](https://developer.android.com/refe
 * ```button:setListener(function)``` - Установить слушатель кнопки, возвращает себя
 
 #### CheckBox 
-_Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox))_
+_Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)_
 
 * ```builder.checkBox(sharedKey, text)``` - Конструктор
 
@@ -179,7 +222,7 @@ _Унаследован от [MaterialCheckBox](https://developer.android.com/re
 * ```checkBox:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
 
 #### SeekBar 
-_Унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar))_
+_Унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar)_
 
 * ```builder.seekBar(sharedKey, max)``` - Конструктор с указанием максимального значения
 
@@ -196,7 +239,7 @@ _Унаследован от [AppCompatSeekBar](https://developer.android.com/re
 * ```seekBar:setDefault(boolean)``` - Установить значение по умолчанию, возвращает себя
 
 #### Spinner 
-_Унаследован от [AppCompatSpinner](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSpinner))_
+_Унаследован от [AppCompatSpinner](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSpinner)_
 
 * ```builder.spinner(sharedKey, choices)``` - Конструктор с указанием ключа предпочтения и списка вариантов.
 
@@ -207,7 +250,7 @@ _Унаследован от [AppCompatSpinner](https://developer.android.com/re
 * ```spinner:setSharedKey(string)``` - Установить ключ предпочтения, возвращает себя.
 
 #### Text
-_Унаследован от [AppCompatTextView](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView))_
+_Унаследован от [AppCompatTextView](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatTextView)_
 
 * ```builder.text(text)``` - Конструктор с указанием текста для отображения.
 
@@ -242,16 +285,7 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 
 * ```{}``` - Создает строку элементов, внутри колонки элементов
 
-#### Spacer (унаследован от [View](https://developer.android.com/reference/android/view/View))
+#### Spacer
+Унаследован от [View](https://developer.android.com/reference/android/view/View)
 
 * ```builder.spacer(padding)``` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
-
-#### Методы `Builder` для диалога предпочтений
-
-* ```builder:create(title, [sharedPreferences], builder...)``` - Создает новый диалог предпочтений
-
-* ```builder:cancel()``` - Закрыть диалог предпочтений
-
-#### Методы `Builder` для плавающего окна
-
-* ```builder:close()``` - Закрыть окно
