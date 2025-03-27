@@ -84,6 +84,7 @@ end
 * `inline:timerTask(function)` - Создает объект [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask) из Lua-функции.
 * `inline:getTimer() -> Timer` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`.
 * `inline:getDefaultSharedPreferences()` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию.
+* `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
 
 ## Методы модулей
 * `module:setCategory(name)` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений.
@@ -176,7 +177,6 @@ _Унаследован от [MaterialButton](https://developer.android.com/refe
 
 * `button:setListener(function)` - Установить слушатель кнопки, возвращает себя.
 
-
 #### CheckBox 
 _Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)_
 
@@ -215,6 +215,14 @@ _Унаследован от [AppCompatTextView](https://developer.android.com/r
 * `builder.text(text)` - Конструктор с указанием текста для отображения.
 * `"Text"` - Строка в Lua также интерпретируется как текстовый элемент.
 
+#### SmallButton
+_Унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton)_
+
+* `builder.smallButton(text, function)` - Конструктор с слушателем.
+* `builder.smallButton(text)` - Конструктор.
+
+* `smallButton:setListener(function)` - Установить слушатель кнопки, возвращает себя.
+
 #### TextInput
 _Унаследован от [TextInputLayout](https://developer.android.com/reference/com/google/android/material/textfield/TextInputLayout)_
 
@@ -225,6 +233,7 @@ _Унаследован от [TextInputLayout](https://developer.android.com/ref
 * `textInput:setListener(function)` - Установить слушатель ввода, возвращает себя.
 * `textInput:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
 * `textInput:setDefault(string)` - Установить значение по умолчанию, возвращает себя.
+* `textInput:setSingleLine(boolean)` - Установить однострочный режим, возвращает себя.
 
 #### Column (Вертикальное расположение)
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
