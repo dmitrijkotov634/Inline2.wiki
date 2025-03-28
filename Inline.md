@@ -236,19 +236,19 @@ _Унаследован от [TextInputLayout](https://developer.android.com/ref
 * `textInput:setDefault(string)` - Установить значение по умолчанию, возвращает себя.
 * `textInput:setSingleLine(boolean)` - Установить однострочный режим, возвращает себя.
 
-#### Column (Вертикальное расположение)
+#### Column
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
 * `builder.column(views)` - Конструктор для создания вертикальной колонки, принимающий таблицу `views`, содержащую элементы интерфейса.
 * `{}` (внутри Row или по умолчанию) - Создает колонку элементов, внутри строки элементов.
 
-#### Row (Горизонтальное расположение)
+#### Row
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
 
 * `builder.row(views)` - Конструктор для создания горизонтальной строки, принимающий таблицу `views`, содержащую элементы интерфейса.
 * `{}` (внутри Column) - Создает строку элементов, внутри колонки элементов.
 
-#### Spacer (Разделитель/Отступ)
+#### Spacer
 Унаследован от [View](https://developer.android.com/reference/android/view/View)
 
 * `builder.spacer(padding)` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
