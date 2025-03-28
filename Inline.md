@@ -299,6 +299,22 @@ end
 ### http
 Библиотека для выполнения HTTP-запросов с использованием OkHttp3.
 
+```lua
+require "http"
+
+client.post({
+        url = "https://your-api.example.com/endpoint",
+        json = { key1 = "value1", key2 = "value2" }
+    },
+    function(call, response, body)
+        print("Response: " .. body)
+    end,
+    function(call, exception)
+        print("Exception: " .. exception:getMessage())
+    end
+)
+```
+
 * `http.Request` - Класс `okhttp3.Request` для создания запросов.
 * `http(client) -> table` - Возвращает новую таблицу http с указанным `OkHttpClient`.
 * `http.buildUrl(url, params) -> okhttp3.HttpUrl` - Строит объект `okhttp3.HttpUrl` из базового URL и таблицы GET-параметров.
@@ -323,7 +339,7 @@ end
 * `http.delete(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом DELETE, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
 * `http.put(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PUT, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
 
-* `http.call(request [, onResponse [, onFailure ] ])` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response)` или `onFailure(call, exception)`.
+* `http.call(request [, onResponse [, onFailure ] ])` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response, bodyString)` или `onFailure(call, exception)`.
 
 ### utils
 Набор вспомогательных утилит.
