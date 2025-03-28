@@ -276,7 +276,7 @@ return function(module)
 end
 ```
 
-* `colorama.newline` (`string`) - Строка для переноса (`<br>`).
+* `colorama.newline` - Строка для переноса (`<br>`).
 * `colorama.init(availability)` - Позволяет отключить форматирование
 * `colorama.wrap(command) -> function` - Оборачивает функцию команды для поддержки форматированного вывода через `coloramaQuery`.
 * `colorama.of(query) -> ColoramaQuery` - Возвращает специальный объект `coloramaQuery` для форматированного ответа.
@@ -300,13 +300,29 @@ end
 Библиотека для выполнения HTTP-запросов с использованием OkHttp3.
 
 * `http.Request` - Класс `okhttp3.Request` для создания запросов.
+* `http(client) -> table` - Возвращает новую таблицу http с указанным `OkHttpClient`.
 * `http.buildUrl(url, params) -> okhttp3.HttpUrl` - Строит объект `okhttp3.HttpUrl` из базового URL и таблицы GET-параметров.
 * `http.buildFormBody(data) -> okhttp3.FormBody` - Строит тело запроса `okhttp3.FormBody` из таблицы данных формы.
 * `http.buildMultipartBody(data) -> okhttp3.MultipartBody` - Строит составное тело запроса `okhttp3.MultipartBody` из таблицы частей.
 * `http.buildBody(data, mediaType) -> okhttp3.RequestBody` - Строит тело запроса `okhttp3.RequestBody` из строки и медиа-типа.
 * `http.buildHeaders(table) -> okhttp3.Headers` - Строит объект `okhttp3.Headers` из таблицы заголовков.
 * `http.newBuilder() -> okhttp3.OkHttpClient` - Возвращает новый `OkHttpClient.Builder`.
-* `http(client) -> table` - Возвращает новую таблицу http с указанным `OkHttpClient`.
+
+* `http.buildRequest(table) -> okhttp3.Request` - Строит объект `okhttp3.Request` на основе переданной таблицы параметров.
+
+  **Формат таблицы HTTP-запроса**
+    * `url` (string) - адрес
+    * `params` (table) - Lua таблица параметров url
+    * `method` (string) - адрес 
+    * `json` (string | table) - JSON строка или Lua таблица
+    * `body` (string | table) - таблица FormData либо строка, в таком случае mediaType обязателен
+
+* `http.post(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом POST, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
+* `http.get(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом GET, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
+* `http.patch(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PATCH, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
+* `http.delete(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом DELETE, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
+* `http.put(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PUT, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
+
 * `http.call(request [, onResponse [, onFailure ] ])` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response)` или `onFailure(call, exception)`.
 
 ### utils
@@ -336,7 +352,7 @@ end
 * `utils.command(command, count [, error]) -> function` - Оборачивает команду с целью проверки количества аргументов, предварительно их разделив как в 
 * `utils.hasArgs(command [, error]) -> function` - То же самое, что и `utils.command`, но деление на аргументы не происходит, проверяется наличие любого текста после имени команды.  Если текст присутствует, вызывается `command`; иначе вызывается `error` (или стандартное сообщение об ошибке "Empty argument").  В `command` не передается таблица аргументов.
 
-### utf8 `require 'iutf8'`
+### iutf8 (`require 'iutf8'`)
 Функции для корректной работы со строками в кодировке UTF-8.
 
 * `utf8.charpattern` (`string`) - Паттерн Lua, соответствующий одному символу UTF-8.
