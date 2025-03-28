@@ -157,7 +157,7 @@ end)
 
 * `autoFocus = true` - Автофокус на элементах ввода в окне, разфокусировка при клике вне окна.
 * `cornerRadius = 16` - Радиус скругления углов окна (в dp).
-* `padding = {left, top, right, bottom}` - Внутренние отступы окна (в dp).
+* `paddingLeft, paddingTop, paddingRight, paddingBottom` - Внутренние отступы окна (в dp).
 * `noLimits = false` - Может ли окно выходить за пределы экрана.
 * `transparent = false` - Прозрачное окно.
 * `backgroundColor = colorInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
