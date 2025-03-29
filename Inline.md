@@ -55,11 +55,8 @@ end
 ```lua
 -- Пример: Логирование изменений текста
 local function logger(input)
-    local text = input:getText()
-    if text ~= nil and text.toString ~= nil then
-        text = text:toString()
-        inline:toast("Текст изменен в поле: " .. text)
-    end
+    local text = inline:getText(input)
+    inline:toast("Текст изменен в поле: " .. text)
 end
 
 return function(module)
@@ -71,20 +68,27 @@ end
 ## Глобальный объект inline
 Представляет собой экземпляр службы `AccessibilityService` и предоставляет доступ к функциям **Android API** и управлению полями ввода. Доступен глобально во всех ваших Lua-скриптах.
 
-### Основные методы и поля inline
+### Инструменты работы с полями ввода
 * `inline:setText(node, text)` - Устанавливает текст в переданной AccessibilityNodeInfo.
+* `inline:getText(node)` - Получить текст из переданной AccessibilityNodeInfo.
 * `inline:setSelection(node, start, end)` - Устанавливает позицию курсора в переданной AccessibilityNodeInfo.
 * `inline:cut(node)` - Вырезает текст в буфер обмена в переданной AccessibilityNodeInfo.
 * `inline:copy(node)` - Копирует текст в буфер обмена в переданной AccessibilityNodeInfo.
 * `inline:paste(node)` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo.
+* `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
+* `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
+* `inline:getLatestAccessibilityEvent(string)` - Получить последний AccessibilityEvent.
+
+### Плавающие окна
 * `inline:isFloatingWindowSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
 * `inline:showFloatingWindow(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
-* `inline:getSharedPreferences(name)` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию.
+
+### Прочее
 * `inline:toast(string)` - Выводит сообщение на экран пользователю.
 * `inline:timerTask(function)` - Создает объект [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask) из Lua-функции.
 * `inline:getTimer() -> Timer` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`.
+* `inline:getSharedPreferences(name)` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию.
 * `inline:getDefaultSharedPreferences()` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию.
-* `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
 
 ## Методы модулей
 * `module:setCategory(name)` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений.
