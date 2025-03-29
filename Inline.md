@@ -163,9 +163,13 @@ end)
 * `cornerRadius = 16` - Радиус скругления углов окна (в dp).
 * `paddingLeft, paddingTop, paddingRight, paddingBottom` - Внутренние отступы окна (в dp).
 * `noLimits = false` - Может ли окно выходить за пределы экрана.
-* `transparent = false` - Прозрачное окно.
+* `noBackground = false` - Окно без фона.
 * `backgroundColor = colorInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
 * `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs).
+**Функции обратного вызова:**
+* `onMove` - При движении окна.
+* `onFocusChanged` - При изменнии фокуса окна.
+* `onClose` - При закрытии окна.
 
 ### Методы для плавающего окна
 _Внутри builderFunction плавающего окна_
