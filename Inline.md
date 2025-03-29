@@ -166,10 +166,11 @@ end)
 * `noBackground = false` - Окно без фона.
 * `backgroundColor = colorInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
 * `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs).
+
 **Функции обратного вызова:**
-* `onMove` - При движении окна.
-* `onFocusChanged` - При изменнии фокуса окна.
-* `onClose` - При закрытии окна.
+* `onMove = nil` - При движении окна.
+* `onFocusChanged = nil` - При изменнии фокуса окна.
+* `onClose = nil` - При закрытии окна.
 
 ### Методы для плавающего окна
 _Внутри builderFunction плавающего окна_
