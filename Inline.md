@@ -337,11 +337,11 @@ client.post({
     * `json` (string | table) - JSON строка или Lua таблица
     * `body` (string | table) - таблица FormData либо строка, в таком случае mediaType обязателен
 
-* `http.post(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом POST, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
-* `http.get(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом GET, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
-* `http.patch(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PATCH, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
-* `http.delete(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом DELETE, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
-* `http.put(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PUT, сформированный из переданной таблицы параметров, и вызывает соответствующие колбэки.
+* `http.post(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом POST, сформированный из переданной таблицы параметров.
+* `http.get(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом GET, сформированный из переданной таблицы параметров.
+* `http.patch(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PATCH, сформированный из переданной таблицы параметров.
+* `http.delete(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом DELETE, сформированный из переданной таблицы параметров.
+* `http.put(table [, onResponse [, onFailure ] ])` - Выполняет HTTP-запрос с методом PUT, сформированный из переданной таблицы параметров.
 
 * `http.call(request [, onResponse [, onFailure ] ])` - Выполняет HTTP запрос асинхронно, вызывая колбэки `onResponse(call, response, bodyString)` или `onFailure(call, exception)`.
 
