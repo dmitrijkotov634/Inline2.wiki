@@ -77,10 +77,11 @@ end
 * `inline:paste(node)` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo.
 * `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
 * `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
-* `inline:getLatestAccessibilityEvent(string)` - Получить последний AccessibilityEvent.
+**Эксперементально**
 * `inline:getBoundsInScreen(node) -> Rect` - Получить положение на экране переданной AccessibilityNodeInfo.
 * `inline:getScreenWidth() -> Int` - Получить ширину экрана.
 * `inline:getScreenHeight() -> Int` - Получить высоту экрана.
+* `inline:dpToPx(number) -> Int` - Конвертировать density-independent pixels (dp) в пиксели.
 
 ### Плавающие окна
 * `inline:isFloatingWindowSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
@@ -160,7 +161,7 @@ inline:showFloatingWindow({ noLimits = true }, function(ui)
 end)
 ```
 
-### Настройки плавающего окна
+### Настройки плавающего окна (эксперементально)
 
 * `autoFocus = true` - Автофокус на элементах ввода в окне, разфокусировка при клике вне окна.
 * `cornerRadius = 16` - Радиус скругления углов окна (в dp).
