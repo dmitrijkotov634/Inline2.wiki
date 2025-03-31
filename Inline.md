@@ -77,7 +77,8 @@ end
 * `inline:paste(node)` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo.
 * `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
 * `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
-**Эксперементально**
+
+**Эксперементально:**
 * `inline:getBoundsInScreen(node) -> Rect` - Получить положение на экране переданной AccessibilityNodeInfo.
 * `inline:getScreenWidth() -> Int` - Получить ширину экрана.
 * `inline:getScreenHeight() -> Int` - Получить высоту экрана.
