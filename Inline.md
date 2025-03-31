@@ -75,9 +75,12 @@ end
 * `inline:cut(node)` - Вырезает текст в буфер обмена в переданной AccessibilityNodeInfo.
 * `inline:copy(node)` - Копирует текст в буфер обмена в переданной AccessibilityNodeInfo.
 * `inline:paste(node)` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo.
-* `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
 * `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
+* `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
 * `inline:getLatestAccessibilityEvent(string)` - Получить последний AccessibilityEvent.
+* `inline:getBoundsInScreen(node) -> Rect` - Получить положение на экране переданной AccessibilityNodeInfo.
+* `inline:getScreenWidth() -> Int` - Получить ширину экрана.
+* `inline:getScreenHeight() -> Int` - Получить высоту экрана.
 
 ### Плавающие окна
 * `inline:isFloatingWindowSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
@@ -164,6 +167,10 @@ end)
 * `paddingLeft, paddingTop, paddingRight, paddingBottom` - Внутренние отступы окна (в dp).
 * `noLimits = false` - Может ли окно выходить за пределы экрана.
 * `noBackground = false` - Окно без фона.
+* `allowTouchMove = true` - Позволяет перетаскивать окно пальцем.
+* `positionX = 0` - Позиция X окна.
+* `positionY = 0` - Позиция Y окна.
+* `gravity = gravityInt` - Гравитация окна.
 * `backgroundColor = colorInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
 * `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs).
 
