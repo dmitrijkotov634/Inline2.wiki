@@ -154,12 +154,14 @@ windows.create({ noLimits = true }, function(ui)
 end)
 ```
 
-* `windows.create(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
-* `windows.createAligned(node, config, builderFunction) -> FloatingWindow` - Создает плавающее окно над переданной AccessibilityNodeInfo.
 * `windows.getBoundsInScreen(node) -> Rect` - Получить положение на экране переданной AccessibilityNodeInfo.
 * `windows.getScreenWidth() -> Int` - Получить ширину экрана.
 * `windows.getScreenHeight() -> Int` - Получить высоту экрана.
 * `windows.isSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
+* `windows.insertText() -> AccessibilityNodeInfo | false` - Вставляет текст после курсора в последней ноде с которой взаимодействовал пользователь и возвращает AccessibilityNodeInfo. Если нода отсутствует или текущий фокус на окне то возвращает false.
+* `windows.supportInsert()` - Включает поддержку вставки текста. Единожды
+* `windows.create(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
+* `windows.createAligned(node, config, builderFunction) -> FloatingWindow` - Создает плавающее окно над переданной AccessibilityNodeInfo.
 
 ### Настройки плавающего окна
 
