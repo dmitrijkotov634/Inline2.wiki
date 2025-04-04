@@ -177,8 +177,8 @@ end)
 * `offsetY = 0` - Отступ по Y окна в dp относительно позиции AccessibilityNodeInfo.
 * `align = "right" | "left"` - Гравитация у окна созданного над AccessibilityNodeInfo.
 * `gravity = gravityInt` - Гравитация окна.
-* `backgroundColor = ARGBInt` - Цвет фона окна _(по умолчанию в зависимости от темы)_.
-* `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна _(по умолчанию - default shared prefs)_.
+* `backgroundColor = ARGBInt` - Цвет фона окна _(по умолчанию - в зависимости от темы)_.
+* `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна _(по умолчанию - SharedPreferences по умолчанию)_.
 
 **Функции обратного вызова (продублируется в таблице конструктора):**
 * `onFocusChanged = nil` - При изменении фокуса окна при автофокусе.
