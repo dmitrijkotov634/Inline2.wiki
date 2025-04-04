@@ -275,6 +275,44 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 
 * `builder.spacer(padding)` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
 
+## Текстовые меню
+Встроенная библеотека menu позволяет создавать кликабельные интерактивные меню прямо в тексте.
+
+```lua
+require "menu"
+
+local function showGreeting(_, query)
+    query:answer("Hello from the greeting menu!")
+end
+
+local function mainMenu(_, query)
+    local items = {
+        "Main Menu:\n",
+        { caption = "[Greet]", action = showGreeting },
+        " ",
+        { caption = "[Exit]", action = function(_, query) query:answer() end },
+    }
+    menu.create(query, items)
+end
+
+return function(module)
+    module:registerCommand("mainmenu", mainMenu, "Displays the main menu")
+end
+```
+
+*   `menu.create(query, items [, cancelAction])` - Создает текстовое меню и заменяет текст команды результатом.
+
+    *   `query (object)`: Объект запроса (`query`) из Inline, представляющий текстовое поле, в котором вызывается меню. Меню заменяет текст команды, вызвавшей его.
+    *   `items (table)`: Таблица, описывающая структуру меню. Каждый элемент таблицы может быть строкой (для простого текста) или таблицей (для интерактивного элемента меню).
+    *   `cancelAction (function)`:  Функция, которая будет вызвана, если меню будет прервано, по умолчанию удаление меню
+
+    **Формат элементов `items`:**
+
+    *   **Строка**: Отображает простой текст в меню.
+    *   **Таблица**: Представляет интерактивный элемент меню. Должна содержать следующие поля:
+        *   `caption (string)`: Текст, отображаемый для этого элемента меню.
+        *   `action (function)`: Функция, которая будет вызвана, когда пользователь выберет этот элемент меню. Функция должна принимать объект `query`.
+
 ## Встроенные библиотеки
 
 Импорт происходит с помощью функции `require`.
@@ -423,43 +461,3 @@ print(parsedData.age) -- Выведет: 25
 *   `json.load(string) -> table` - Десериализует JSON строку в Lua таблицу.
 *   `json.dumpObject(table) -> userdata` - Сериализует Lua таблицу в JSON объект (JSONObject или JSONArray).
 *   `json.loadObject(object) -> table` - Десериализует JSON объект (JSONObject или JSONArray) в Lua таблицу.
-
-Хорошо, тогда документация будет следующей:
-
-### menu
-Библиотека для создания интерактивных текстовых меню в Inline.
-
-```lua
-require "menu"
-
-local function showGreeting(_, query)
-    query:answer("Hello from the greeting menu!")
-end
-
-local function mainMenu(_, query)
-    local items = {
-        "Main Menu:\n",
-        { caption = "[Greet]", action = showGreeting },
-        " ",
-        { caption = "[Exit]", action = function(_, query) query:answer() end },
-    }
-    menu.create(query, items)
-end
-
-return function(module)
-    module:registerCommand("mainmenu", mainMenu, "Displays the main menu")
-end
-```
-
-*   `menu.create(query, items [, cancelAction])` - Создает текстовое меню и заменяет текст команды результатом.
-
-    *   `query (object)`: Объект запроса (`query`) из Inline, представляющий текстовое поле, в котором вызывается меню. Меню заменяет текст команды, вызвавшей его.
-    *   `items (table)`: Таблица, описывающая структуру меню. Каждый элемент таблицы может быть строкой (для простого текста) или таблицей (для интерактивного элемента меню).
-    *   `cancelAction (function)`:  Функция, которая будет вызвана, если меню будет прервано, по умолчанию удаление меню
-
-    **Формат элементов `items`:**
-
-    *   **Строка**: Отображает простой текст в меню.
-    *   **Таблица**: Представляет интерактивный элемент меню. Должна содержать следующие поля:
-        *   `caption (string)`: Текст, отображаемый для этого элемента меню.
-        *   `action (function)`: Функция, которая будет вызвана, когда пользователь выберет этот элемент меню. Функция должна принимать объект `query`.
