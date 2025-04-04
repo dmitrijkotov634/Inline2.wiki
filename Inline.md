@@ -78,14 +78,6 @@ end
 * `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
 * `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
 
-### Плавающие окна (устарело & удалено)
-* `inline:getBoundsInScreen(node) -> Rect` - Получить положение на экране переданной AccessibilityNodeInfo.
-* `inline:getScreenWidth() -> Int` - Получить ширину экрана.
-* `inline:getScreenHeight() -> Int` - Получить высоту экрана.
-* `inline:dpToPx(number) -> Int` - Конвертировать density-independent pixels (dp) в пиксели.
-* `inline:isFloatingWindowSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
-* `inline:showFloatingWindow(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
-
 ### Прочее
 * `inline:toast(string)` - Выводит сообщение на экран пользователю.
 * `inline:timerTask(function)` - Создает объект [java.util.TimerTask](https://developer.android.com/reference/java/util/TimerTask) из Lua-функции.
@@ -141,11 +133,13 @@ end
 * `builder:create(title, [sharedPreferences], builders...)` - Создает новый диалог предпочтений.
 * `builder:cancel()` - Закрыть текущий диалог предпочтений.
 
-## Плавающие окна **(устарело)**
+## Плавающие окна
 Позволяют отображать кастомный UI поверх других приложений. Используются для интерактивных инструментов, панелей быстрого доступа и т.д.
 
 ```lua
-inline:showFloatingWindow({ noLimits = true }, function(ui)
+require "windows"
+
+windows.create({ noLimits = true }, function(ui)
     return {
         "Text",
         {
@@ -160,7 +154,14 @@ inline:showFloatingWindow({ noLimits = true }, function(ui)
 end)
 ```
 
-### Настройки плавающего окна (эксперементально)
+* `windows.create(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
+* `windows.createAligned(node, config, builderFunction) -> FloatingWindow` - Создает плавающее окно над переданной AccessibilityNodeInfo.
+* `windows.getBoundsInScreen(node) -> Rect` - Получить положение на экране переданной AccessibilityNodeInfo.
+* `windows.getScreenWidth() -> Int` - Получить ширину экрана.
+* `windows.getScreenHeight() -> Int` - Получить высоту экрана.
+* `windows.isSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
+
+### Настройки плавающего окна
 
 * `autoFocus = true` - Автофокус на элементах ввода в окне, разфокусировка при клике вне окна.
 * `cornerRadius = 16` - Радиус скругления углов окна (в dp).
@@ -168,10 +169,13 @@ end)
 * `noLimits = false` - Может ли окно выходить за пределы экрана.
 * `noBackground = false` - Окно без фона.
 * `allowTouchMove = true` - Позволяет перетаскивать окно пальцем.
-* `positionX = 0` - Позиция X окна.
-* `positionY = 0` - Позиция Y окна.
+* `positionX = 0` - Позиция X окна в пикселях.
+* `positionY = 0` - Позиция Y окна в пикселях.
+* `offsetX = 0` - Отступ по X окна в dp относительно позиции AccessibilityNodeInfo.
+* `offsetY = 0` - Отступ по Y окна в dp относительно позиции AccessibilityNodeInfo.
+* `align = "right" | "left"` - Гравитация у окна созданного над AccessibilityNodeInfo.
 * `gravity = gravityInt` - Гравитация окна.
-* `backgroundColor = colorInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
+* `backgroundColor = ARGBInt -- по умолчанию в зависимости от темы` - Цвет фона окна.
 * `sharedPreferences = prefs` - Объект SharedPreferences для элементов окна (по умолчанию - default shared prefs).
 
 **Функции обратного вызова (продублируется в таблице конструктора):**
