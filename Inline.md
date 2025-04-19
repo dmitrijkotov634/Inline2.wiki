@@ -97,6 +97,8 @@ end
 * `module:unregisterCommand(name)` - Отменяет регистрацию команды по имени. Полезно для динамического управления командами модуля.
 * `module:unregisterWatcher(function)` - Отменяет регистрацию наблюдателя (требуется ссылка на ту же функцию, что была передана при регистрации).
 * `module:unregisterCommandFinder(function)` - Отменяет регистрацию поиска команд по функции.
+* `module:unload()` - Отменяет регистрации модуля.
+* `module:saveLazyLoad()` - Сохраняет кэш ленивой загрузки, который включает загрузку модуля только при вызове одной из команд модуля.
 
 ## Предпочтения пользователя
 Inline позволяет создавать два типа UI: страницы настроек (Предпочтения) и Плавающие окна. Оба используют один и тот же набор элементов интерфейса, создаваемых через таблицу-строитель.
@@ -185,10 +187,12 @@ end)
 * `onMove = nil` - При перемещении окна.
 * `onClose = nil` - При закрытии окна.
 
-### Методы для плавающего окна
+### Поля плавающего окна
 _Внутри builderFunction плавающего окна_
 * `ui:close()` - Закрыть окно.
 * `ui:isFocused() -> boolean` - Возвращает состояние автофокуса.
+* `ui.layout -> View` - Родительский элемент окна.
+* `ui.windowManager -> WindowManager` - WindowManager.
 
 ## Элементы интерфейса
 Для создания предпочтений и пользовательского интерфейса, передается таблица `Builder`, предоставляющий методы для создания различных элементов интерфейса.
@@ -257,7 +261,14 @@ _Унаследован от [TextInputLayout](https://developer.android.com/ref
 * `textInput:setListener(function)` - Установить слушатель ввода, возвращает себя.
 * `textInput:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
 * `textInput:setDefault(string)` - Установить значение по умолчанию, возвращает себя.
+* `textInput:setDefault(number)` - Установить значение по умолчанию, возвращает себя.
 * `textInput:setSingleLine(boolean)` - Установить однострочный режим, возвращает себя.
+* `textInput:hidePassword()` - Скрыть пароль, возвращает себя.
+* `textInput:showPassword()` - Отменить скрытие, возвращает себя.
+* `textInput:setInputType(table)` - Установить тип ввода, таблица состоит из названия полей в android.text.InputType, возвращает себя.
+* `textInput:useFloat()` - Использовать float, возвращает себя.
+* `textInput:useInt()` - Использовать int, возвращает себя.
+* `textInput:useLong()` - Использовать long, возвращает себя.
 
 #### Column
 _Унаследован от [LinearLayout](https://developer.android.com/reference/android/widget/LinearLayout)_
@@ -337,7 +348,7 @@ return function(module)
 end
 ```
 
-* `colorama.newline` - Строка для переноса (`<br>`).
+* `colorama.newline -> string` - Строка для переноса (`<br>`).
 * `colorama.init(availability)` - Позволяет отключить форматирование
 * `colorama.wrap(command) -> function` - Оборачивает функцию команды для поддержки форматированного вывода через `coloramaQuery`.
 * `colorama.of(query) -> ColoramaQuery` - Возвращает специальный объект `coloramaQuery` для форматированного ответа.
@@ -376,7 +387,7 @@ client.post({
 )
 ```
 
-* `http.Request` - Класс `okhttp3.Request` для создания запросов.
+* `http.Request -> userdata` - Класс `okhttp3.Request` для создания запросов.
 * `http(client) -> table` - Возвращает новую таблицу http с указанным `OkHttpClient`.
 * `http.buildUrl(url, params) -> okhttp3.HttpUrl` - Строит объект `okhttp3.HttpUrl` из базового URL и таблицы GET-параметров.
 * `http.buildFormBody(data) -> okhttp3.FormBody` - Строит тело запроса `okhttp3.FormBody` из таблицы данных формы.
@@ -432,7 +443,7 @@ end
 ### iutf8 (`require 'iutf8'`)
 Функции для корректной работы со строками в кодировке UTF-8.
 
-* `utf8.charpattern` (`string`) - Паттерн Lua, соответствующий одному символу UTF-8.
+* `utf8.charpattern -> string` - Паттерн Lua, соответствующий одному символу UTF-8.
 * `utf8.len(string) -> number` - Возвращает количество символов (code points) в строке UTF-8.
 * `utf8.sub(string, start [, end]) -> string` - Возвращает подстроку строки UTF-8, используя индексы символов (`start`, `end`), а не байт.
 * `utf8.char(...) -> string` - Создает строку из последовательности кодов символов Unicode.  Принимает переменное количество числовых аргументов, каждый из которых представляет собой код символа.
@@ -456,8 +467,8 @@ print(parsedData.name) -- Выведет: Bob
 print(parsedData.age) -- Выведет: 25
 ```
 
-*   `json.emptyObject (userdata)` - Пустой JSON объект.
-*   `json.null (userdata)` - JSON null.
+*   `json.emptyObject -> userdata` - Пустой JSON объект.
+*   `json.null -> userdata` - JSON null.
 *   `json.dump(table) -> string` - Сериализует Lua таблицу в JSON строку.
 *   `json.load(string) -> table` - Десериализует JSON строку в Lua таблицу.
 *   `json.dumpObject(table) -> userdata` - Сериализует Lua таблицу в JSON объект (JSONObject или JSONArray).
