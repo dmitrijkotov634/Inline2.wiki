@@ -360,6 +360,7 @@ end
 * `colorama.big(text) -> string` - Оборачивает текст в тег `<big>`.
 * `colorama.strike(text) -> string` - Оборачивает текст в тег `<strike>`.
 * `colorama.subscript(text) -> string` - Оборачивает текст в тег `<sub>`.
+* `colorama.pre(text) -> string` - Оборачивает текст в тег `<pre>`.
 * `colorama.h1(text) -> string` - Оборачивает текст в тег `<h1>`.
 * `colorama.h2(text) -> string` - Оборачивает текст в тег `<h2>`.
 * `colorama.h3(text) -> string` - Оборачивает текст в тег `<h3>`.
