@@ -349,7 +349,6 @@ end
 ```
 
 * `colorama.newline -> string` - Строка для переноса (`<br>`).
-* `colorama.init(availability)` - Позволяет отключить форматирование
 * `colorama.wrap(command) -> function` - Оборачивает функцию команды для поддержки форматированного вывода через `coloramaQuery`.
 * `colorama.of(query) -> ColoramaQuery` - Возвращает специальный объект `coloramaQuery` для форматированного ответа.
 * `colorama.quote(text) -> string` - Экранирует специальные HTML символы в тексте.
