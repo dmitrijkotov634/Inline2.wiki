@@ -75,7 +75,6 @@ end
 * `inline:cut(node)` - Вырезает текст в буфер обмена в переданной AccessibilityNodeInfo.
 * `inline:copy(node)` - Копирует текст в буфер обмена в переданной AccessibilityNodeInfo.
 * `inline:paste(node)` - Вставляет текст из буфера обмена в переданной AccessibilityNodeInfo.
-* `inline:copyToClipboard(string)` - Копирует текст в буфер обмена.
 * `inline:insertText(node, text)` - Вставить текст заместо курсора в переданной AccessibilityNodeInfo.
 
 ### Прочее
