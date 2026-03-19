@@ -7,7 +7,7 @@
 ## Hello world!
 ```lua
 local function hellocmd(_, query)
-    query:answer("Hello, world!")
+    query:answer "Hello, world!"
 end
 
 return function(module)
@@ -46,7 +46,7 @@ end
 Функция обратного вызова, вызываемая при совпадении с маской события, указанной при регистрации наблюдателя.
 
 На вход получает экземпляр [AccessibilityNodeInfo](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo), представляющий информацию о ноде поля ввода, в котором произошло событие.
- 
+
 **Доступные типы событий:**
 `inline.TYPE_TEXT_CHANGED` - при изменении текста в поле ввода.
 `inline.TYPE_SELECTION_CHANGED` - при изменении позиции курсора в поле ввода.
@@ -83,6 +83,7 @@ end
 * `inline:getTimer() -> Timer` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`.
 * `inline:getSharedPreferences(name)` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию.
 * `inline:getDefaultSharedPreferences()` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию.
+* `inline:getLoadedModules() -> table` - Возвращает таблицу загруженных модулей (ключ — путь к файлу, значение — объект Module).
 
 ## Методы модулей
 * `module:setCategory(name)` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений.
@@ -109,12 +110,12 @@ local function getPreferences(builder)
     return {
         builder.checkBox("my_module_enabled", "Включить фичу X"):setDefault(true),
         builder.textInput("user_api_key", "API Ключ пользователя"),
-        builder.seekBar("update_interval", 100):setDefault(30) -- Пример с SeekBar
+        builder.slider("update_interval", 100):setDefault(30) -- Пример со Slider
     }
 end
 
 return function(module)
-    module:setCategory("Мой Супер Модуль")
+    module:setCategory "Мой Супер Модуль"
     module:registerPreferences(getPreferences)
      -- Пример чтения настройки в команде
     module:registerCommand("doFeatureX", function(_, query)
@@ -123,7 +124,7 @@ return function(module)
             local apiKey = prefs:getString("user_api_key", "")
             query:answer("Фича X включена! API Ключ: " .. apiKey)
         else
-            query:answer("Фича X отключена в настройках.")
+            query:answer "Фича X отключена в настройках."
         end
     end, "Выполнить фичу X, если включена")
 end
@@ -161,6 +162,11 @@ end)
 * `windows.isSupported() -> boolean` - Возвращает булево значение, указывающее на поддержку плавающих окон.
 * `windows.insertText() -> AccessibilityNodeInfo | false` - Вставляет текст после курсора в последней ноде с которой взаимодействовал пользователь и возвращает AccessibilityNodeInfo. Если нода отсутствует или текущий фокус на окне то возвращает false.
 * `windows.supportInsert()` - Включает поддержку вставки текста. Единожды
+* `windows.isInsertAvailable() -> boolean` - Проверяет доступность вставки текста.
+* `windows.getLastNode() -> AccessibilityNodeInfo | nil` - Возвращает последнюю отслеживаемую ноду поля ввода.
+* `windows.getLastText() -> string | nil` - Возвращает текст последнего отслеживаемого поля ввода.
+* `windows.getLastPackage() -> string | nil` - Возвращает имя пакета приложения, которому принадлежит последнее поле.
+* `windows.closeAll()` - Закрывает все активные плавающие окна.
 * `windows.create(config, builderFunction) -> FloatingWindow` - Создает плавающее окно с указанной таблицей конфигурации и функции возвращающая предпочтения.
 * `windows.createAligned(node, config, builderFunction) -> FloatingWindow` - Создает плавающее окно над переданной AccessibilityNodeInfo.
 
@@ -196,7 +202,7 @@ _Внутри builderFunction плавающего окна_
 ## Элементы интерфейса
 Для создания предпочтений и пользовательского интерфейса, передается таблица `Builder`, предоставляющий методы для создания различных элементов интерфейса.
 
-#### Button 
+#### Button
 _Унаследован от [MaterialButton](https://developer.android.com/reference/com/google/android/material/button/MaterialButton)_
 
 * `builder.button(text, function)` - Конструктор с слушателем.
@@ -204,7 +210,7 @@ _Унаследован от [MaterialButton](https://developer.android.com/refe
 
 * `button:setListener(function)` - Установить слушатель кнопки, возвращает себя.
 
-#### CheckBox 
+#### CheckBox
 _Унаследован от [MaterialCheckBox](https://developer.android.com/reference/com/google/android/material/checkbox/MaterialCheckBox)_
 
 * `builder.checkBox(sharedKey, text)` - Конструктор.
@@ -215,19 +221,23 @@ _Унаследован от [MaterialCheckBox](https://developer.android.com/re
 * `checkBox:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
 * `checkBox:setDefault(boolean)` - Установить значение по умолчанию, возвращает себя.
 
-#### SeekBar 
-_Унаследован от [AppCompatSeekBar](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSeekBar)_
+#### Slider
+_Унаследован от [MaterialSlider](https://developer.android.com/reference/com/google/android/material/slider/Slider)_
 
-* `builder.seekBar(sharedKey, max)` - Конструктор с указанием максимального значения.
-* `builder.seekBar(onStopTracking, max)` - Конструктор с слушателем.
-* `builder.seekBar(onStopTracking)` - Конструктор с слушателем.
+> `builder.seekBar` остаётся как алиас для обратной совместимости.
 
-* `seekBar:setOnStopTracking(function)` - Установить слушатель остановки перемещения ползунка, возвращает себя.
-* `seekBar:setOnProgressChanged(function)` - Установить слушатель изменения прогресса, возвращает себя.
-* `seekBar:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
-* `seekBar:setDefault(boolean)` - Установить значение по умолчанию, возвращает себя.
+* `builder.slider(sharedKey, max)` - Конструктор с указанием максимального значения.
+* `builder.slider(onStopTracking, max)` - Конструктор с слушателем.
+* `builder.slider(onStopTracking)` - Конструктор с слушателем.
 
-#### Spinner 
+* `slider:setStep(number)` - Установить шаг, возвращает себя.
+* `slider:setOnStopTracking(function)` - Установить слушатель остановки перемещения ползунка, возвращает себя.
+* `slider:setOnProgressChanged(function)` - Установить слушатель изменения прогресса, возвращает себя.
+* `slider:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
+* `slider:setDefault(number)` - Установить значение по умолчанию, возвращает себя.
+* `slider:useInt()` - Использовать целые числа вместо float, возвращает себя.
+
+#### Spinner
 _Унаследован от [AppCompatSpinner](https://developer.android.com/reference/androidx/appcompat/widget/AppCompatSpinner)_
 
 * `builder.spinner(sharedKey, choices)` - Конструктор с указанием ключа предпочтения и списка вариантов.
@@ -286,6 +296,55 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 
 * `builder.spacer(padding)` - Конструктор для создания элемента-прокладки с указанным значением отступа (padding).
 
+#### FlexSpacer
+Унаследован от [View](https://developer.android.com/reference/android/view/View)
+
+Растягивающийся спейсер, заполняющий доступное пространство в LinearLayout с использованием layout weight.
+
+* `builder.flexSpacer()` - Конструктор с весом 1 по умолчанию.
+* `builder.flexSpacer(weight)` - Конструктор с указанным весом.
+
+#### Divider
+Унаследован от [View](https://developer.android.com/reference/android/view/View)
+
+Тонкий разделитель, автоматически адаптирующий ориентацию в зависимости от родительского LinearLayout.
+
+* `builder.divider()` - Конструктор.
+
+#### Card
+_Унаследован от [MaterialCardView](https://developer.android.com/reference/com/google/android/material/card/MaterialCardView)_
+
+Стилизованный контейнер с обводкой, скруглением и тенью для группировки элементов.
+
+* `builder.card(views)` - Конструктор, принимающий таблицу элементов.
+
+* `card:setCornerRadius(number)` - Установить радиус скругления углов (dp), возвращает себя.
+* `card:setCardBackgroundColor(ARGBInt)` - Установить цвет фона, возвращает себя.
+* `card:setStrokeColor(ARGBInt)` - Установить цвет обводки, возвращает себя.
+* `card:setStrokeWidth(number)` - Установить толщину обводки (dp), возвращает себя.
+* `card:setCardElevation(number)` - Установить высоту тени, возвращает себя.
+
+#### Switch
+_Унаследован от [MaterialSwitch](https://developer.android.com/reference/com/google/android/material/materialswitch/MaterialSwitch)_
+
+* `builder.switch(sharedKey, text)` - Конструктор.
+* `builder.switch(text, function)` - Конструктор с слушателем.
+* `builder.switch(text)` - Конструктор.
+
+* `switch:setListener(function)` - Установить слушатель, возвращает себя.
+* `switch:setSharedKey(string)` - Установить ключ предпочтения, возвращает себя.
+* `switch:setDefault(boolean)` - Установить значение по умолчанию, возвращает себя.
+
+#### VScrollView
+_Унаследован от [ScrollView](https://developer.android.com/reference/android/widget/ScrollView)_
+
+* `builder.vscroll(view)` - Конструктор для вертикальной прокрутки, принимающий элемент интерфейса.
+
+#### HScrollView
+_Унаследован от [HorizontalScrollView](https://developer.android.com/reference/android/widget/HorizontalScrollView)_
+
+* `builder.hscroll(view)` - Конструктор для горизонтальной прокрутки, принимающий элемент интерфейса.
+
 ## Текстовые меню
 Встроенная библеотека menu позволяет создавать кликабельные интерактивные меню прямо в тексте.
 
@@ -293,7 +352,7 @@ _Унаследован от [LinearLayout](https://developer.android.com/refere
 require "menu"
 
 local function showGreeting(_, query)
-    query:answer("Hello from the greeting menu!")
+    query:answer "Hello from the greeting menu!"
 end
 
 local function mainMenu(_, query)
@@ -400,7 +459,7 @@ client.post({
   **Формат таблицы HTTP-запроса**
     * `url` (string) - адрес
     * `params` (table) - Lua таблица параметров url
-    * `method` (string) - адрес 
+    * `method` (string) - адрес
     * `json` (string | table) - JSON строка или Lua таблица
     * `body` (string | table) - таблица FormData либо строка, в таком случае mediaType обязателен
 
@@ -424,7 +483,7 @@ local function addOne(node, query)
   if num then
     query:answer(tostring(num + 1))
   else
-    query:answer("Invalid number")
+    query:answer "Invalid number"
   end
 end
 
@@ -436,7 +495,7 @@ end
 * `utils.split(string, regex [, limit ]) -> table` - Разделяет строку `string` по регулярному выражению `regex` на массив строк (не более `limit` частей).
 * `utils.escape(string) -> string` - Экранирует символы в строке, имеющие специальное значение в паттернах Lua.
 * `utils.parseArgs(string) -> table` - Разбирает строку на массив аргументов, используя правила, схожие с Unix shell (учитывает кавычки).
-* `utils.command(command, count [, error]) -> function` - Оборачивает команду с целью проверки количества аргументов, предварительно их разделив как в 
+* `utils.command(command, count [, error]) -> function` - Оборачивает команду с целью проверки количества аргументов, предварительно их разделив как в
 * `utils.hasArgs(command [, error]) -> function` - То же самое, что и `utils.command`, но деление на аргументы не происходит, проверяется наличие любого текста после имени команды.  Если текст присутствует, вызывается `command`; иначе вызывается `error` (или стандартное сообщение об ошибке "Empty argument").  В `command` не передается таблица аргументов.
 
 ### iutf8 (`require 'iutf8'`)
