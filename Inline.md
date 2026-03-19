@@ -83,7 +83,11 @@ end
 * `inline:getTimer() -> Timer` - Возвращает [java.util.Timer](https://developer.android.com/reference/java/util/Timer) для планирования задач `TimerTask`.
 * `inline:getSharedPreferences(name)` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по названию.
 * `inline:getDefaultSharedPreferences()` - Возвращает [SharedPreferences](https://developer.android.com/reference/android/content/SharedPreferences) по умолчанию.
-* `inline:getLoadedModules() -> table` - Возвращает таблицу загруженных модулей (ключ — путь к файлу, значение — объект Module).
+* `inline:getLoadedModules() -> HashMap<String, Module>` - Возвращает загруженные модули (ключ — путь к файлу, значение — объект Module).
+* `inline:getAllCommands() -> HashMap<String, Command>` - Возвращает все зарегистрированные команды (ключ — имя команды).
+* `inline:getAllWatchers() -> HashMap<LuaValue, Int>` - Возвращает всех зарегистрированных наблюдателей (ключ — функция, значение — маска событий).
+* `inline:getAllPreferences() -> HashMap<String, HashSet<PreferencesItem>>` - Возвращает все зарегистрированные предпочтения (ключ — категория).
+* `inline:getAllCommandFinders() -> HashSet<LuaValue>` - Возвращает все зарегистрированные функции поиска команд.
 
 ## Методы модулей
 * `module:setCategory(name)` - Указывает категорию, которая будет применяться к следующим регистрациям команд и предпочтений.
